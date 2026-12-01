@@ -1,0 +1,118 @@
+{
+  "app_name": "ZIP Git Commit",
+  "personality": "5 Brutalist Mobile / 7 Dark-First Utility Fusion",
+  "personality_one_liner": "An uncompromising, high-precision mobile developer utility built for lightning-fast Git operations and zero-friction repository syncing.",
+  "color": {
+    "surface": "#0c0d0f",
+    "onSurface": "#f4f4f5",
+    "surfaceSecondary": "#18191c",
+    "onSurfaceSecondary": "#f4f4f5",
+    "surfaceTertiary": "#27282d",
+    "onSurfaceTertiary": "#a1a1aa",
+    "surfaceInverse": "#f4f4f5",
+    "onSurfaceInverse": "#0c0d0f",
+    "brand": "#f97316",
+    "brandPrimary": "#f97316",
+    "onBrandPrimary": "#0c0d0f",
+    "brandSecondary": "#ea580c",
+    "onBrandSecondary": "#ffffff",
+    "brandTertiary": "#2e1a0e",
+    "onBrandTertiary": "#f97316",
+    "success": "#22c55e",
+    "onSuccess": "#0c0d0f",
+    "warning": "#eab308",
+    "onWarning": "#0c0d0f",
+    "error": "#ef4444",
+    "onError": "#0c0d0f",
+    "info": "#3b82f6",
+    "onInfo": "#0c0d0f",
+    "border": "#27282d",
+    "borderStrong": "#f97316",
+    "divider": "#27282d",
+    "muted": "#71717a",
+    "onBrand": "#0c0d0f"
+  },
+  "typography": {
+    "displayFontFamily": "Space Grotesk",
+    "textFontFamily": "JetBrains Mono",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "High-density developer layout with clean 8pt and 16pt rhythm, zero wasted padding, instant scanning.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 4,
+    "md": 8,
+    "lg": 12,
+    "pill": 999
+  },
+  "shadow_tier": "0",
+  "navigation": "stack_only",
+  "icon_set": "MaterialCommunityIcons",
+  "glassmorphism": {
+    "enabled": false,
+    "do's": [
+      "Use crisp high-contrast surfaces",
+      "Sharp 1pt borders",
+      "Instant state feedback"
+    ],
+    "dont's": [
+      "No heavy blurs",
+      "No soft pastel gradients",
+      "No rounded playful cards"
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "none",
+      "android": "none",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "MainCommitScreen",
+      "purpose": "Single-screen command center for entering GitHub credentials, repository parameters, uploading ZIP, and executing real Git operations.",
+      "states": {
+        "loading": "Active console log spinner showing extraction, git clone, merge, and push progress.",
+        "empty": "Awaiting ZIP archive selection and valid credentials.",
+        "error": "Detailed stderr log display with clear action retry and conflict resolution modal."
+      },
+      "layout": "Single scrollable form with pinned sticky primary commit button at bottom. Grouped into Credential Card, Repository Card, and ZIP Upload Card."
+    }
+  ],
+  "images": {
+    "terminal_bg": {
+      "url": "https://images.unsplash.com/photo-1517512006864-7edc3b933137?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwyfHxkYXJrJTIwZ2l0JTIwY29kZSUyMHRlcm1pbmFsJTIwYWVzdGhldGljJTIwdGV4dHVyZSUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzk1MzE2NDY2fDA&ixlib=rb-4.1.0&q=85",
+      "dark": "https://images.unsplash.com/photo-1517512006864-7edc3b933137?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwyfHxkYXJrJTIwZ2l0JTIwY29kZSUyMHRlcm1pbmFsJTIwYWVzdGhldGljJTIwdGV4dHVyZSUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzk1MzE2NDY2fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Dark code terminal background texture"
+    }
+  },
+  "instructions_to_main_agent": "Ensure all form inputs (Username, Token, Repository, Branch, Commit Message) are on a single screen. Implement local secure credential caching via AsyncStorage. Add native file picker for .zip archives. Build real backend integration connecting to /api endpoints for git operations. Handle merge conflict states cleanly with cancel vs override options. Display real commit SHA and GitHub commit URL upon success.",
+  "haptics": {
+    "events": {
+      "button_press": "impactLight",
+      "commit_success": "notificationSuccess",
+      "commit_error": "notificationError",
+      "toggle_save_creds": "selection"
+    }
+  }
+}
